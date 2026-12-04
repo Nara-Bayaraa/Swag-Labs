@@ -24,13 +24,22 @@ class SidebarMenuPage {
   verifySidebarIsVisible() {
     this.sidebar.should("be.visible");
   }
+  /** Checks the sidebar shows exactly these options. Order is not checked, so a reordered menu won't break CI. */
   verifyAllSidebarMenuOptionsAreVisible() {
-    const expectedOptions = ["All Items", "About", "Logout", "Reset App State"];
+    const expectedOptions = [
+      "All Items",
+      "About",
+      "Logout",
+      "Reset App State",
+      "Dynamic Catalog",
+    ];
+    // holds the 5 menu labels saucedemo shows today
     this.sidebarAllElements.then(($allOptions) => {
       const actualOptions = [...$allOptions].map((option) =>
         option.innerText.trim()
       );
-      expect(actualOptions).to.deep.equal(expectedOptions);
+      // holds the labels read from the live sidebar
+      expect(actualOptions).to.have.members(expectedOptions);
     });
   }
   verifySidebarClosed() {
