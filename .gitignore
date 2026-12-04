@@ -15,6 +15,9 @@ cypress/downloads/
 cypress/parallel-weights.json
 runner-results/
 
+# Generated test reports, rebuilt on every run
+reports/
+
 # Config files to ignore
 multi-reporter-config.json
 
