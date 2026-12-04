@@ -38,6 +38,15 @@ jobs:
           STANDARD_USER_PASSWORD: ${{ secrets.STANDARD_USER_PASSWORD }}
         run: npm run cy:parallel
 
+      - name: Upload Cypress screenshots on failure
+        # Only on failure: passing runs have no screenshots to upload
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cypress-screenshots
+          path: cypress/screenshots/
+          if-no-files-found: ignore
+
       - name: Merge Mochawesome Reports
         run: npm run merge:reports
   
