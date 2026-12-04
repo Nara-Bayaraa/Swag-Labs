@@ -1,8 +1,6 @@
 name: Swag-Labs Parallel Test Build
 
 on:
-  schedule:
-    - cron: '0 11 * * *'   #run every day at  5:00 AM Chicago time (CST)
   workflow_dispatch:
   pull_request:
     types: [opened, reopened, edited, synchronize]
@@ -48,14 +46,16 @@ jobs:
           if-no-files-found: ignore
 
       - name: Merge Mochawesome Reports
+        # always(): build the report even when tests fail, that's when it's needed most
+        if: always()
         run: npm run merge:reports
-  
-
 
       - name: Generate HTML Report
+        if: always()
         run: npm run generate:report
 
       - name: Upload HTML Report Artifact
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: mochawesome-html
