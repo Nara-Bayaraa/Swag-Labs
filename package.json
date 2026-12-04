@@ -17,7 +17,7 @@
     "test:product": "cypress run --spec 'cypress/e2e/product/*.cy.js'",
     "test:checkout": "cypress run --spec 'cypress/e2e/checkout/*.cy.js'",
     "test:sidebar": "cypress run --spec 'cypress/e2e/sidebar/*.cy.js'",
-    "cy:parallel": "cypress-parallel -s cy:run -t 5 -d 'cypress/e2e/**/*.cy.js' -e '**/*.DS_Store'",
+    "cy:parallel": "cypress-parallel -s cy:run -t 5 -d 'cypress/e2e/**/*.cy.js' -e '**/*.DS_Store' -r mochawesome -o 'reportDir=reports/mochawesome,overwrite=false,html=false,json=true'",
     "clean:reports": "rm -rf reports",
     "pretest": "npm run clean:reports",
     "merge:reports": "mochawesome-merge reports/mochawesome/*.json > reports/mochawesome.json",
