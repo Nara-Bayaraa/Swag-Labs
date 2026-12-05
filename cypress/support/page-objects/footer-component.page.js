@@ -16,7 +16,7 @@ class FooterClass {
     return cy.get(".social_linkedin");
   }
 
-  veryFooterSocialSitesImagesAreVisible() {
+  verifyFooterSocialSitesImagesAreVisible() {
     this.xImage.should("be.visible");
     this.facebookImage.should("be.visible");
     this.linkedinImage.should("be.visible");

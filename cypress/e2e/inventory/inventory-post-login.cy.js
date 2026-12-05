@@ -45,7 +45,7 @@ describe("Inventory Page: Post-Login Verification", () => {
   describe("Footer Component Verification", () => {
   
     it("[INV-FOOT-SOCIAL-001] Should display footer social media icons/images", () => {
-      FooterComponentPage.veryFooterSocialSitesImagesAreVisible();
+      FooterComponentPage.verifyFooterSocialSitesImagesAreVisible();
     });
 
     it("[INV-FOOT-COPY-002] Should display the footer copyright text", () => {
