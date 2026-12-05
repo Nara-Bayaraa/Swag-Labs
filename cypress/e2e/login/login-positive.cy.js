@@ -17,7 +17,7 @@ describe("Login and Logout Functionality: Positive Tests", () => {
   });
 
   describe("Login Functionality", () => {
-    it("[LOGIN-POS-001] should allow a standard user to login successfully and land on the inventory page", () => {
+    it("[LOGIN-POS-003] should allow a standard user to login successfully and land on the inventory page", () => {
       LoginPage.login(
         Cypress.env("standardUsername"),
         Cypress.env("standardPassword")
