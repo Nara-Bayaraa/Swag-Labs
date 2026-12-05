@@ -17,7 +17,7 @@ describe("Login Functionality: Negative Tests", () => {
       LoginPage.login("invalidUserName", Cypress.env("standardPassword"));
     });
 
-    it("[LOGIN-NEG-OO2] should show an error message", () => {
+    it("[LOGIN-NEG-002] should show an error message", () => {
       LoginPage.assertLoginErrorMessageIsDisplayed(
         "Epic sadface: Username and password do not match any user in this service"
       );
