@@ -7,7 +7,6 @@ module.exports = defineConfig({
     env: {
       standardUsername: process.env.STANDARD_USER_USERNAME,
       standardPassword: process.env.STANDARD_USER_PASSWORD,
-      specPattern: "cypress/e2e/pro/*.cy.{js,jsx,ts,tsx}",
     },
     setupNodeEvents(on, config) {},
   },
