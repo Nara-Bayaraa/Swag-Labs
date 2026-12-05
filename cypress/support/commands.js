@@ -46,6 +46,3 @@ Cypress.Commands.add('addMultipleItemsToCart', (productNames) => {
     });
   });
 });
-import './commands';
-
-
