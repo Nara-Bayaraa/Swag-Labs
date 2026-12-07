@@ -77,6 +77,7 @@ describe("Sidebar Menu Functionality", () => {
         InventoryPage.addProductToCart("Sauce Labs Backpack");
         HeaderComponentPage.verifyCartItemCount(1);
         HeaderComponentPage.clickSidebarOpenButton();
+        SidebarMenuPage.verifySidebarIsVisible();
         SidebarMenuPage.clickResetLink();
       });
 
