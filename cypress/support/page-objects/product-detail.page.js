@@ -11,7 +11,7 @@ class ProductDetailPage {
   get inventoryImage() {
     return cy.get(".inventory_details_img");
   }
-  get inventoryAddToCardButton() {
+  get inventoryAddToCartButton() {
     return cy.get('[data-test="add-to-cart"]');
   }
   get inventoryBackToProductsButton() {
@@ -21,7 +21,7 @@ class ProductDetailPage {
     return cy.get('[data-test="remove"]');
   }
    clickInventoryAddToCart() {
-    this.inventoryAddToCardButton.click();
+    this.inventoryAddToCartButton.click();
   }
   verifyProductNameIsVisible() {
     this.inventoryName.should("be.visible");
@@ -34,8 +34,8 @@ class ProductDetailPage {
       expect($img[0].getAttribute("src")).to.not.be.empty;
     });
   }
-  verifyAddToCardButtonIsVisible() {
-    this.inventoryAddToCardButton
+  verifyAddToCartButtonIsVisible() {
+    this.inventoryAddToCartButton
       .should("be.visible")
       .and("contain", "Add to cart");
   }
@@ -49,7 +49,7 @@ class ProductDetailPage {
     this.inventoryPrice.should("have.text", expectedPrice);
   }
   clickInventoryAddToCart() {
-    this.inventoryAddToCardButton.click();
+    this.inventoryAddToCartButton.click();
   }
   clickRemoveButton(){
     this.inventoryRemoveButton.click();

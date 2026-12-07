@@ -28,7 +28,7 @@ describe("Product Detail Page - UI Verification", () => {
   });
 
   it("[PDP-UI-005] should display the ADD TO CART button when product is not in cart", () => {
-    ProductDetailPage.verifyAddToCardButtonIsVisible();
+    ProductDetailPage.verifyAddToCartButtonIsVisible();
   });
 
   it("[PDP-UI-006] should display the 'Back' button", () => {
@@ -61,7 +61,7 @@ describe("Product Detail Page - Add to Cart Functionality", () => {
     HeaderComponentPage.verifyCartItemCount(1);
     ProductDetailPage.clickRemoveButton();
     HeaderComponentPage.verifyCartIsEmpty();
-    ProductDetailPage.verifyAddToCardButtonIsVisible();
+    ProductDetailPage.verifyAddToCartButtonIsVisible();
   });
 });
 
