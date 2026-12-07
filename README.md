@@ -2,7 +2,7 @@
 
 [![Swag-Labs Parallel Test Build](https://github.com/Nara-Bayaraa/Swag-Labs-E2E-Automation-Cypress/actions/workflows/parallel-test-build.yml/badge.svg)](https://github.com/Nara-Bayaraa/Swag-Labs-E2E-Automation-Cypress/actions/workflows/parallel-test-build.yml)
 
-Cypress end-to-end test suite for the [Swag Labs](https://www.saucedemo.com/) demo store. 106 tests across 17 specs and 10 page objects, run in parallel on every push in about 2.5 minutes.
+Cypress end-to-end (E2E) test suite for the [Swag Labs](https://www.saucedemo.com/) B2C e-commerce demo store. 106 tests across 17 specs and 10 page objects, run in parallel on every push in about 2.5 minutes.
 
 ## At a glance
 
