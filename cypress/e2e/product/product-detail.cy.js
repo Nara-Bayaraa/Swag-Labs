@@ -31,7 +31,7 @@ describe("Product Detail Page - UI Verification", () => {
     ProductDetailPage.verifyAddToCardButtonIsVisible();
   });
 
-  it("[PDP-UI-005] should display the 'Back' button", () => {
+  it("[PDP-UI-006] should display the 'Back' button", () => {
     ProductDetailPage.verifyBackButtonIsVisible();
   });
 });
