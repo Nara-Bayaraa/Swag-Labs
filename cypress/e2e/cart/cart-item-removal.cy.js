@@ -26,11 +26,11 @@ describe("Cart Item Removal Functionality", () => {
     CartPage.verifyCartItemIsVisible(itemToRemove); 
     CartPage.clickRemoveButton(itemToRemove);
     CartPage.verifyCartItemIsNotVisible(itemToRemove); 
+  });
 
   it("[CART-UI-REM-003] Should ensure remaining items are unaffected after an item is removed", () => {
     CartPage.clickRemoveButton(itemToRemove);
     CartPage.verifyCartItemIsVisible(itemToKeep);
     CartPage.verifyCartItemQuantity(itemToKeep, 1);
   });
-});
 });
