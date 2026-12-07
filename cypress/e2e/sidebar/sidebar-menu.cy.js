@@ -21,6 +21,7 @@ describe("Sidebar Menu Functionality", () => {
     });
 
     it('[SB-UI-003] should close the sidebar menu when the "X" (close) icon is clicked', () => {
+      SidebarMenuPage.clickSidebarCloseButton();
       SidebarMenuPage.verifySidebarClosed();
     });
   });
