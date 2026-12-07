@@ -36,7 +36,7 @@ describe("Sidebar Menu Functionality", () => {
         cy.url().should("include", "inventory.html");
       });
 
-      it('[SB-UI-002] should display products on the product listing page after navigating via "All Items"', () => {
+      it('[SB-UI-NAV-002] should display products on the product listing page after navigating via "All Items"', () => {
         InventoryPage.verifyProductCount(6);
       });
     });
@@ -45,11 +45,11 @@ describe("Sidebar Menu Functionality", () => {
       beforeEach(() => {
         HeaderComponentPage.clickSidebarOpenButton();
       });
-      it('[SB-UI-001] should ensure the "About" sidebar link has the correct href attribute', () => {
+      it('[SB-UI-NAV-003] should ensure the "About" sidebar link has the correct href attribute', () => {
         SidebarMenuPage.verifyAboutLinkUrlIsCorrect();
       });
 
-      it('[SB-API-002] should verify the "About" link URL is accessible and returns a 200 status', () => {
+      it('[SB-API-001] should verify the "About" link URL is accessible and returns a 200 status', () => {
         SidebarMenuPage.verifyAboutLinkIsReachable();
       });
     });
@@ -60,11 +60,11 @@ describe("Sidebar Menu Functionality", () => {
         SidebarMenuPage.clickLogoutLink();
       });
 
-      it('[SB-UI-001] should navigate to the login page URL when "Logout" is clicked', () => {
+      it('[SB-UI-NAV-004] should navigate to the login page URL when "Logout" is clicked', () => {
         cy.url().should("include", "https://www.saucedemo.com/");
       });
 
-      it('[SB-UI-002] should display the login form after "Logout" is clicked', () => {
+      it('[SB-UI-NAV-005] should display the login form after "Logout" is clicked', () => {
         LoginPage.verifyLoginFormIsVisible();
       });
     });
@@ -79,11 +79,11 @@ describe("Sidebar Menu Functionality", () => {
         SidebarMenuPage.clickResetLink();
       });
 
-      it('[SB-UI-001] should clear the cart immediately after "Reset App State" is clicked', () => {
+      it('[SB-UI-ACT-001] should clear the cart immediately after "Reset App State" is clicked', () => {
         HeaderComponentPage.verifyCartIsEmpty();
       });
 
-      it('[SB-UI-002] should ensure the cart remains empty after "Reset App State" and a page reload', () => {
+      it('[SB-UI-ACT-002] should ensure the cart remains empty after "Reset App State" and a page reload', () => {
         HeaderComponentPage.verifyCartIsEmpty();
         cy.reload();
         HeaderComponentPage.verifyCartIsEmpty();
