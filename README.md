@@ -1,12 +1,44 @@
 # Swag Labs UI Test Automation
 
-End to end UI automation suite for the [Swag Labs](https://www.saucedemo.com/) e-commerce web application, built with Cypress and the Page Object Model design pattern.
+[![Swag-Labs Parallel Test Build](https://github.com/Nara-Bayaraa/Swag-Labs/actions/workflows/parallel-test-build.yml/badge.svg)](https://github.com/Nara-Bayaraa/Swag-Labs/actions/workflows/parallel-test-build.yml)
 
-The suite validates critical e-commerce workflows including login, product listing, cart management, checkout, and order confirmation.
+Cypress end-to-end test suite for the [Swag Labs](https://www.saucedemo.com/) demo store. 106 tests across 17 specs and 10 page objects, run in parallel on every push in about 2.5 minutes.
 
-## Why this project
+## At a glance
 
-I built this framework to demonstrate scalable, maintainable UI test automation with modern JavaScript tooling. It covers the full e-commerce user journey on a real demo application, with parallel execution and CI runs on every push to mirror how production teams actually run their suites.
+| Area | Details |
+| --- | --- |
+| Tests | 106, each with a unique, traceable ID such as `LOGIN-NEG-001` |
+| Specs | 17, grouped by feature: login, inventory, product, cart, checkout, sidebar |
+| Architecture | Page Object Model with 10 page objects and 7 custom Cypress commands |
+| CI | GitHub Actions on every push and pull request, 5 parallel threads, about 2.5 minutes |
+| Reporting | Per-spec Mochawesome JSON merged into one HTML report, uploaded as a build artifact |
+
+## What the suite covers
+
+**Login.** Standard user login and logout, invalid password, empty username and password validation, closing the error message.
+
+**Inventory.** Product names, prices and count, sorting A to Z, Z to A, low to high and high to low, header and footer, layout at desktop, tablet and mobile viewports.
+
+**Product detail.** Name, description, image and price, adding and removing the item from the cart, navigation back to the inventory page.
+
+**Cart.** Adding single and multiple items, removing items, badge count, Continue Shopping navigation.
+
+**Checkout.** Form validation, overview totals for single and multiple items, order completion.
+
+**Sidebar.** Open and close, All Items, About and Logout links, Reset App State, plus an HTTP 200 check on the About link with `cy.request`.
+
+## Engineering decisions
+
+**Every test has a unique ID.** IDs follow `AREA-TYPE-NNN`, for example `CKO-NEG-002` or `SB-UI-NAV-003`. A failure in the report points to exactly one test. I audited the suite and removed every duplicate ID.
+
+**A test must prove what its name says.** `SB-UI-003` claimed the X button closes the sidebar but never clicked X, so it passed without testing anything. It now clicks X before it checks the sidebar is closed.
+
+**A test that never runs is worse than no test.** An unclosed `it` block had nested `CART-UI-REM-003` inside another test, so it never executed. Closing the block means all 3 cart removal tests run again.
+
+**Flaky tests get a fix, not a retry.** The Reset App State tests failed now and then because the reset link was clicked before the sidebar finished opening. The test now waits for the sidebar to be visible, and I confirmed the fix with 5 back-to-back green runs.
+
+**CI stays current.** All GitHub Actions run on Node 24, ahead of Node 20 being removed from GitHub runners.
 
 ## Tech stack
 
@@ -21,32 +53,6 @@ I built this framework to demonstrate scalable, maintainable UI test automation 
 | cypress-parallel | 0.15.0 | Parallel test execution |
 | dotenv | 16.5.0 | Environment variables |
 | GitHub Actions | latest | CI/CD pipeline |
-
-## Skills demonstrated
-
-- End to end UI automation with Cypress
-- Page Object Model architecture
-- Positive and negative test coverage
-- Parallel test execution for faster feedback
-- CI on every push and pull request with GitHub Actions
-- HTML reporting with Mochawesome
-- Dynamic test data generation with Faker.js
-- Custom Cypress commands and reusable utilities
-- Secrets management with GitHub Actions secrets
-
-## Test coverage
-
-Test suites organized by feature area.
-
-**Login flows.** Standard user login and logout, invalid password, empty username and password validation, closing the error message.
-
-**Inventory and product flows.** Product listing display, sorting by name and price, product detail page navigation.
-
-**Cart flows.** Add to cart, remove from cart, cart badge count, persistence across pages.
-
-**Checkout flows.** Information form validation, overview page totals, order completion, success page.
-
-**Sidebar and navigation.** Menu open and close, logout, reset app state, about link.
 
 ## Project structure
 
@@ -144,10 +150,9 @@ Test data is generated on the fly using Faker.js through the `generate-user-data
 
 ## Roadmap
 
-- Broaden negative and edge case scenario coverage
-- Add cross browser testing support for Firefox and Edge
-- Expand to additional user journeys including account settings and password reset
-- Add visual regression testing with Percy or Applitools
+- Move product names and prices into a shared `products.json` fixture
+- Cross-browser runs in Firefox and Edge
+- Visual regression testing
 
 ## Author
 
@@ -156,9 +161,3 @@ Nara Bayaraa, QA Automation Engineer based in Chicago, IL
 - GitHub: https://github.com/Nara-Bayaraa
 - LinkedIn: https://linkedin.com/in/Nara-Bayaraa
 - Email: nara.byra@gmail.com
-
----
-
-**Happy Testing!**
-
----
